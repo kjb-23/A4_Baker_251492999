@@ -12,7 +12,7 @@ RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 os.makedirs(RAW, exist_ok=True)
 
 # ---- SITE: replace with yours ----
-SITE = dict(name="London ON", lat=43.033, lon=-81.151, climate_id="6144475", start="1991-01-01", end="2020-12-31")
+SITE = dict(name="Guelph Turfgrass ON", lat=43.54, lon=-80.22, climate_id="6143089", start="2007-01-01", end="2021-12-31")
 
 def sha256(path):
     h = hashlib.sha256(); h.update(open(path, "rb").read()); return h.hexdigest()
@@ -75,6 +75,6 @@ def fetch_gee_point(lat, lon, start, end, asset="ECMWF/ERA5_LAND/DAILY_AGGR", ba
 
 if __name__ == "__main__":
     # TODO: call the route you use, for example:
-    # fetch_daymet_point(SITE["lat"], SITE["lon"], 1991, 2020)
-    # fetch_eccc_daily(SITE["climate_id"], SITE["start"], SITE["end"])
+    fetch_daymet_point(SITE["lat"], SITE["lon"], 2007, 2021)
+    fetch_eccc_daily(SITE["climate_id"], SITE["start"], SITE["end"])
     print("fetch_data: edit the __main__ block to fetch your data; the worked example's inputs are already in data/raw/")
