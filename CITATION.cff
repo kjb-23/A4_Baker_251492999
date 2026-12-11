@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this repository, cite it as below, and cite the data as stated in DATA_CARD.md."
-title: "CEE 9535 Assignment 4 starter repository (Nith basin Daymet against London CS)"
+title: "CEE 9535 Assignment 4: Hamilton RBG CS (6153301) against Daymet V4 R1 Daily Precipitation"
 authors:
-  - family-names: "Najafi"
-    given-names: "Reza"
+  - family-names: "Baker"
+    given-names: "Kahllia"
 version: 1.0
-date-released: 2026-12-02
-url: "https://github.com/Western-HydroClimEX/cee9535-assignment4-starter"
+date-released: 2026-12-10
+url: "https://github.com/kjb-23/A4_Baker_251492999"
