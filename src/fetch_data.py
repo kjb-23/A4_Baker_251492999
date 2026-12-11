@@ -11,8 +11,9 @@ import pandas as pd
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 os.makedirs(RAW, exist_ok=True)
 
-# ---- SITE: replace with yours ----
-SITE = dict(name="Guelph Turfgrass ON", lat=43.54, lon=-80.22, climate_id="6143089", start="2007-01-01", end="2021-12-31")
+
+# ---- SITE ----
+SITE = dict(name="Hamilton RBG CS ON", lat=43.283, lon=-79.883, climate_id="6153301", start="1999-01-01", end="2023-12-31")
 
 def sha256(path):
     h = hashlib.sha256(); h.update(open(path, "rb").read()); return h.hexdigest()
@@ -74,7 +75,6 @@ def fetch_gee_point(lat, lon, start, end, asset="ECMWF/ERA5_LAND/DAILY_AGGR", ba
     df.to_csv(out, index=False); log_request(out, dict(asset=asset, band=band, lat=lat, lon=lon, start=start, end=end)); return out
 
 if __name__ == "__main__":
-    # TODO: call the route you use, for example:
-    fetch_daymet_point(SITE["lat"], SITE["lon"], 2007, 2021)
+    fetch_daymet_point(SITE["lat"], SITE["lon"], int(SITE["start"][:4]), int(SITE["end"][:4]))
     fetch_eccc_daily(SITE["climate_id"], SITE["start"], SITE["end"])
-    print("fetch_data: edit the __main__ block to fetch your data; the worked example's inputs are already in data/raw/")
+    print("fetch_data: completed retrieval for", SITE["name"])
